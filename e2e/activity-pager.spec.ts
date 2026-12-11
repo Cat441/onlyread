@@ -34,6 +34,14 @@ test('Next and Previous hold while slow refreshes overlap them', async () => {
   await expect(range).toContainText(/^1–10 of/, { timeout: 15_000 });
   await o.waitForTimeout(7000);
   await expect(range).toContainText(/^1–10 of/);
+  await expect(o.locator('#activity-newest')).toBeDisabled();
+  await o.locator('#activity-next').click();
+  await expect(range).toContainText(/^11–\d+ of/, { timeout: 15_000 });
+  await expect(o.locator('#activity-newest')).toBeEnabled();
+  await o.locator('#activity-newest').click();
+  await expect(range).toContainText(/^1–10 of/, { timeout: 15_000 });
+  await expect(o.locator('#activity-newest')).toBeDisabled();
+  await expect(o.locator('#activity-size')).toHaveValue('10');
   await o.close();
 });
 

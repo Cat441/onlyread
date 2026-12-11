@@ -420,9 +420,11 @@ function renderPager(a: ActivitySummary): void {
   $('activity-foot').hidden = total <= ACTIVITY_SIZES[0]!;
   $('activity-range').textContent = total ? `${a.offset + 1}–${a.offset + a.recent.length} of ${total}` : '';
   $<HTMLSelectElement>('activity-size').value = String(activityLimit);
+  $<HTMLButtonElement>('activity-newest').disabled = a.offset === 0;
   $<HTMLButtonElement>('activity-prev').disabled = a.offset === 0;
   $<HTMLButtonElement>('activity-next').disabled = !a.more;
 }
+$('activity-newest').addEventListener('click', () => { activityOffset = 0; void refresh(true); });
 $('activity-prev').addEventListener('click', () => { activityOffset = Math.max(0, activityOffset - activityLimit); void refresh(true); });
 $('activity-next').addEventListener('click', () => { activityOffset += activityLimit; void refresh(true); });
 $('activity-size').addEventListener('change', (ev) => {

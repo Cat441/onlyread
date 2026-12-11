@@ -154,3 +154,13 @@ test('a save on the account page reaches this browser on its own: the page pings
   expect((await h.status()).targetDomains).not.toContain('unpinged.example');
   await elsewhere.close();
 });
+
+test('Skip to settings link moves keyboard focus past the sidebar to main content', async () => {
+  const options = await optionsPage();
+  await options.keyboard.press('Tab');
+  await expect(options.locator('#skip-to-settings')).toBeFocused();
+  await options.keyboard.press('Enter');
+  await expect(options.locator('#main-content')).toBeFocused();
+  await options.keyboard.press('Tab');
+  await expect(options.locator('#main-content button, #main-content a, #main-content input').first()).toBeFocused();
+});

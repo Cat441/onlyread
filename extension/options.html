@@ -479,11 +479,15 @@
   html.framed .shell { display: block; }
   html.framed .framed-target > header { display: none; }
   html.framed-wait dialog[open], html.framed-wait dialog[open]::backdrop { opacity: 0; animation: none; }
+  .skip-link { position: absolute; left: -9999px; top: 8px; z-index: 100; padding: 8px 12px; border-radius: 8px; background: var(--card); color: var(--text); border: 2px solid var(--accent); font-size: 13px; font-weight: 600; text-decoration: none; max-width: calc(100vw - 16px); }
+  .skip-link:focus { left: 8px; outline: none; }
+  html.framed .skip-link, html.judge-setup .skip-link { display: none; }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 </head>
 <body>
   <div class="page">
+    <a class="skip-link" id="skip-to-settings" href="#main-content">Skip to settings</a>
 
     <div class="shell animate">
       <nav class="side" id="side" aria-label="Settings sections">
@@ -497,7 +501,7 @@
         <a href="#security"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Security</a>
       </nav>
 
-      <main class="content">
+      <main class="content" id="main-content" tabindex="-1">
         <!-- The appearance switch at the top right, above the content. -->
         <div class="content-top">
           <div class="seg" id="theme-seg" role="radiogroup" aria-label="Appearance">

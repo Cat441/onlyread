@@ -9,6 +9,7 @@ import { anthropicLine, mountByokForm } from '../shared/byok-form';
 import { exclusionLine, type OverviewButton, overviewAction, overviewFacts, overviewHeading, setupLine, siteSummary } from '../shared/status-text';
 import { relativeTime } from '../shared/refusals';
 import { clearCount, installSidebar, reducedMotion, scrollToSection, setActivityCount, setCount } from './sections';
+import { wireSearchInput } from './search';
 import { takeSignInResult } from '../shared/sign-in-result';
 import { MEGAPHONE, mountReport, openReport } from './report';
 import { allowFrame, enterFramed, framedSection, framedTheme, strayFrame } from './framed';
@@ -202,7 +203,7 @@ function applySearch(): void {
   for (const chip of chips) chip.hidden = Boolean(q) && !chip.dataset.search?.includes(q);
   $('popular').hidden = chips.length === 0 || chips.every((chip) => chip.hidden);
 }
-$('site-search').addEventListener('input', applySearch);
+wireSearchInput($<HTMLInputElement>('site-search'), applySearch);
 
 /** Built-in sites shown on this visit: one switched off stays in the list (off) until the page is opened again, so a
  *  row never vanishes under the click that switched it. */

@@ -9,6 +9,7 @@ import { anthropicLine, mountByokForm } from '../shared/byok-form';
 import { exclusionLine, type OverviewButton, overviewAction, overviewFacts, overviewHeading, setupLine, siteSummary } from '../shared/status-text';
 import { relativeTime } from '../shared/refusals';
 import { clearCount, installSidebar, reducedMotion, scrollToSection, setActivityCount, setCount } from './sections';
+import { wireCopyVersion } from './version';
 import { takeSignInResult } from '../shared/sign-in-result';
 import { MEGAPHONE, mountReport, openReport } from './report';
 import { allowFrame, enterFramed, framedSection, framedTheme, strayFrame } from './framed';
@@ -931,7 +932,9 @@ $('pin-remove').addEventListener('click', async () => {
 // The entrance plays once, as the first answer arrives; a link to a section (the notice's "Sign in to Pro" opens
 // #ai-judge) scrolls there once the page has its height.
 installSidebar($('side'));
-$('legal-version').textContent = chrome.runtime.getManifest().version;
+const installedVersion = chrome.runtime.getManifest().version;
+$('legal-version').textContent = installedVersion;
+wireCopyVersion($<HTMLButtonElement>('copy-version'), $('copy-version-status'), () => installedVersion);
 void refresh().then(async () => {
   if (framed) { allowFrame((await send<Status>({ type: 'status:get' })).cloud?.serviceUrl ?? ''); return; }
   const at = location.hash.slice(1);

@@ -24,6 +24,10 @@
 
   .legal { margin-top: 32px; font-size: 12px; line-height: 1.6; color: var(--faint); }
   .legal a { color: inherit; text-decoration: underline; }
+  .legal .copy-version { margin-left: 6px; padding: 2px 8px; font-size: 11px; border: 1px solid var(--line); border-radius: 6px; background: transparent; color: var(--muted); cursor: pointer; font: inherit; }
+  .legal .copy-version:hover { color: var(--text); border-color: var(--muted); }
+  .legal .copy-version:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .legal .copy-status { margin-left: 6px; color: var(--muted); }
 
   .card { border-radius: 18px; box-shadow: var(--shadow-lg); }
 
@@ -752,7 +756,7 @@
           </div>
         </section>
         <!-- The version, the license and where the source is: AGPL-3.0 section 5(d), and the version the bug report asks for. -->
-        <footer class="legal">OnlyRead <span id="legal-version"></span>. Open source under the
+        <footer class="legal">OnlyRead <span id="legal-version"></span><button id="copy-version" class="copy-version" type="button">Copy version</button><span id="copy-version-status" class="copy-status" role="status" aria-live="polite"></span>. Open source under the
           <a href="https://github.com/onlyreadai/onlyread/blob/main/LICENSE" target="_blank" rel="noopener">AGPL-3.0</a>,
           with no warranty. <a href="https://github.com/onlyreadai/onlyread" target="_blank" rel="noopener">Source code</a>,
           <a href="https://github.com/onlyreadai/onlyread/blob/main/PRIVACY.md" target="_blank" rel="noopener">privacy policy</a>.</footer>

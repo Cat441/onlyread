@@ -9,6 +9,7 @@ import { anthropicLine, mountByokForm } from '../shared/byok-form';
 import { exclusionLine, type OverviewButton, overviewAction, overviewFacts, overviewHeading, setupLine, siteSummary } from '../shared/status-text';
 import { relativeTime } from '../shared/refusals';
 import { clearCount, installSidebar, reducedMotion, scrollToSection, setActivityCount, setCount } from './sections';
+import { formatSearchSummary, updateSearchSummary } from './search-summary';
 import { takeSignInResult } from '../shared/sign-in-result';
 import { MEGAPHONE, mountReport, openReport } from './report';
 import { allowFrame, enterFramed, framedSection, framedTheme, strayFrame } from './framed';
@@ -192,15 +193,21 @@ const emptyLine = (text: string, cls = '') => textEl('div', `empty ${cls}`.trim(
  *  chips follow the same rule, and their block goes away when no chip is left. */
 function applySearch(): void {
   const q = $<HTMLInputElement>('site-search').value.trim().toLowerCase();
+  let guardedCount = 0;
   for (const group of [$('account-sites'), $('sites')]) {
     const rows = [...group.querySelectorAll<HTMLElement>('.site-row')];
     for (const r of rows) r.hidden = Boolean(q) && !r.dataset.search?.includes(q);
     group.querySelector('.nomatch')?.remove();
     if (q && rows.length && rows.every((r) => r.hidden)) group.append(emptyLine('No site here matches your search.', 'nomatch'));
+    if (group === $('sites') || !$('account-section').hidden) {
+      guardedCount += rows.filter((r) => !r.hidden).length;
+    }
   }
   const chips = [...$('popular-chips').querySelectorAll<HTMLElement>('.chip')];
   for (const chip of chips) chip.hidden = Boolean(q) && !chip.dataset.search?.includes(q);
   $('popular').hidden = chips.length === 0 || chips.every((chip) => chip.hidden);
+  const suggestionCount = chips.filter((chip) => !chip.hidden).length;
+  updateSearchSummary($('site-search-summary'), formatSearchSummary(q, guardedCount, suggestionCount));
 }
 $('site-search').addEventListener('input', applySearch);
 

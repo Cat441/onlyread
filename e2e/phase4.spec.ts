@@ -75,7 +75,11 @@ test('the settings page lists the account\'s sites and this browser\'s apart, sh
   await options.locator('#site-search').fill('other');
   await expect(options.locator('#sites .site-row[data-id="gmail"]')).toBeHidden();
   await expect(other).toBeVisible();
+  await expect(options.locator('#site-search-summary')).toHaveText('1 guarded site, 0 suggestions');
+  await options.locator('#site-search').fill('zzzz');
+  await expect(options.locator('#site-search-summary')).toHaveText('No matching sites or suggestions');
   await options.locator('#site-search').fill('');
+  await expect(options.locator('#site-search-summary')).toHaveText('');
   await expect(options.locator('#account-sites .site-row[data-id="other.example"]')).toHaveCount(0);
   await expect(options.locator('#sites .site-row[data-id="gmail"]')).toBeVisible(); // a built-in the account does not list
   // The built-in sites not listed yet are offered under "Add any site" as popular ones, one click to add (as on the Pro
